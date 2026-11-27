@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：40 题（简单 21、中等 19，持续更新中）
+- **已刷题目**：42 题（简单 22、中等 20，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -39,7 +39,9 @@
 | 155 | [最小栈](https://leetcode.cn/problems/min-stack/) | 中等 | Python3 | 辅助栈（同步记录当前最小值） | [0155-min-stack.py](solutions/0155-min-stack.py) | 2026-10-25 |
 | 169 | [多数元素](https://leetcode.cn/problems/majority-element/) | 简单 | Python3 | 哈希表计数（过半立即返回） | [0169-majority-element.py](solutions/0169-majority-element.py) | 2026-10-28 |
 | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 中等 | Python3 | 三次反转（整体 + 前 k + 后 n-k） | [0189-rotate-array.py](solutions/0189-rotate-array.py) | 2026-10-25 |
+| 200 | [岛屿数量](https://leetcode.cn/problems/number-of-islands/) | 中等 | Python3 | DFS 遍历 + 原地标记（访问过的 '1' 改成 '0'） | [0200-number-of-islands.py](solutions/0200-number-of-islands.py) | 2026-11-27 |
 | 219 | [存在重复元素 II](https://leetcode.cn/problems/contains-duplicate-ii/) | 简单 | Python3 | 哈希表维护长度 k 的滑动窗口 | [0219-contains-duplicate-ii.py](solutions/0219-contains-duplicate-ii.py) | 2026-10-20 |
+| 226 | [翻转二叉树](https://leetcode.cn/problems/invert-binary-tree/) | 简单 | Python3 | 递归 DFS（翻转左右子树后对调） | [0226-invert-binary-tree.py](solutions/0226-invert-binary-tree.py) | 2026-11-27 |
 | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 简单 | Python3 | 转数组后首尾比较 | [0234-palindrome-linked-list.py](solutions/0234-palindrome-linked-list.py) | 2026-10-12 |
 | 238 | [除了自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 中等 | Python3 | 前缀积 × 后缀积（禁用除法） | [0238-product-of-array-except-self.py](solutions/0238-product-of-array-except-self.py) | 2026-10-29 |
 | 349 | [两个数组的交集](https://leetcode.cn/problems/intersection-of-two-arrays/) | 简单 | Python3 | 排序 + 双指针（利用有序天然去重） | [0349-intersection-of-two-arrays.py](solutions/0349-intersection-of-two-arrays.py) | 2026-10-16 |
@@ -180,6 +182,42 @@ KMP 在这里的角色：`i` 扫磁带（只增不减），`j` = 已经匹配上
 > 但实测把价格生成到 10011~20000 时**答案 100% 错**：哨兵比所有价格都小，`minprice` 永远不会被更新，等于把 `10010` 当成了买入价。
 > 更稳的写法是 `minprice = float('inf')`，与价格范围无关（已在 ±10^5 上对拍通过）。
 
+### 226. 翻转二叉树 —— 「先递归，再交换」不能写成两条连着的赋值
+
+翻转一棵树 = 翻转左子树 + 翻转右子树 + 把左右子树对调。
+
+关键坑：**两条赋值语句不能连着写**。设原来 `root.left = A`、`root.right = B`：
+
+```python
+root.left = self.invertTree(root.right)   # root.left 已经变成 B'（B 翻转后）
+root.right = self.invertTree(root.left)   # 这里读到的 root.left 是 B'，于是右子树 = invert(B') = B
+```
+
+结果右子树被翻了两次，而原来的左子树 A 直接丢了。正确写法是**先用两个临时变量接住结果，再一次性交换**：
+
+```python
+left = self.invertTree(root.left)
+right = self.invertTree(root.right)
+root.left, root.right = right, left
+```
+
+也可以写成元组同时赋值 `root.left, root.right = self.invertTree(root.right), self.invertTree(root.left)`——Python 会先把右边整个算完再赋值，所以两个递归看到的都是原孩子，结果同样正确。
+
+复杂度 O(n)；递归深度 O(h)，树退化成链时可能栈溢出，可以改成显式栈的迭代写法。
+
+### 200. 岛屿数量 —— 原地标记：把访问过的 '1' 直接改成 '0'
+
+逐格扫描网格，每遇到一个还没访问过的 '1'，就说明发现了一座新岛：答案 +1，然后用 DFS 把与它四方向连通的所有 '1' 全部改成 '0'（相当于打上"已访问"标记），这样同一座岛不会被重复统计。
+
+几个细节：
+
+- **岛屿只按水平 / 垂直方向相连**，斜对角不算，所以递归只走上下左右四个方向；
+- **越界判断必须排在访问 `grid[i][j]` 之前**，否则 `i` 或 `j` 为 `-1` 时会先索引越界报错；
+- **原地改网格是允许的**（题目允许修改输入），比额外开 `visited` 数组省空间；代价是调用后原网格已被改写，后面还要用原数据的话得先拷贝；
+- **递归栈最坏是 O(m\*n)**：整个网格连成一片 '1' 时递归深度等于格子数，想更稳可以改成用显式栈的迭代 DFS。
+
+每个格子最多被访问常数次，时间 O(m\*n)。
+
 ## 目录结构
 
 ```
@@ -218,7 +256,9 @@ leetcode-/
     ├── 0155-min-stack.py
     ├── 0169-majority-element.py
     ├── 0189-rotate-array.py
+    ├── 0200-number-of-islands.py
     ├── 0219-contains-duplicate-ii.py
+    ├── 0226-invert-binary-tree.py
     ├── 0234-palindrome-linked-list.py
     ├── 0238-product-of-array-except-self.py
     ├── 0349-intersection-of-two-arrays.py
