@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：43 题（简单 22、中等 20、困难 1，持续更新中）
+- **已刷题目**：44 题（简单 22、中等 21、困难 1，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -37,6 +37,7 @@
 | 121 | [买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/) | 简单 | Python3 | 一次遍历维护历史最低价 | [0121-best-time-to-buy-and-sell-stock.py](solutions/0121-best-time-to-buy-and-sell-stock.py) | 2026-10-27 |
 | 136 | [只出现一次的数字](https://leetcode.cn/problems/single-number/) | 简单 | Python3 | 异或（成对的数互相抵消） | [0136-single-number.py](solutions/0136-single-number.py) | 2026-10-28 |
 | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 简单 | Python3 | 哈希表记录访问过的结点 | [0141-linked-list-cycle.py](solutions/0141-linked-list-cycle.py) | 2026-10-29 |
+| 146 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 中等 | Python3 | 哈希表 + 双向链表（命中移到表头，满则淘汰表尾） | [0146-lru-cache.py](solutions/0146-lru-cache.py) | 2026-12-02 |
 | 155 | [最小栈](https://leetcode.cn/problems/min-stack/) | 中等 | Python3 | 辅助栈（同步记录当前最小值） | [0155-min-stack.py](solutions/0155-min-stack.py) | 2026-10-25 |
 | 169 | [多数元素](https://leetcode.cn/problems/majority-element/) | 简单 | Python3 | 哈希表计数（过半立即返回） | [0169-majority-element.py](solutions/0169-majority-element.py) | 2026-10-28 |
 | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 中等 | Python3 | 三次反转（整体 + 前 k + 后 n-k） | [0189-rotate-array.py](solutions/0189-rotate-array.py) | 2026-10-25 |
@@ -238,6 +239,26 @@ root.left, root.right = right, left
 - 如果 1~n-1 都出现了，它们会分别落到下标 0~n-2，值 n 自然就留在下标 n-1，扫描时全部对得上，答案是 n+1；
 - 如果 n 没出现，扫到最后发现 `nums[n-1] != n`，答案就是 n。
 
+### 146. LRU 缓存 —— 哈希表 + 双向链表，两个结构各管一头
+
+LRU 要同时满足两件事：**按 key 快速找到数据** 和 **随时知道谁是最久没被用过的**。一个结构干不了两件事，所以拆成两个：
+
+| 结构 | 作用 | 为什么必须是它 |
+| --- | --- | --- |
+| 哈希表 `hash_map` | key -> 链表节点 | 用数组或链表找 key 是 O(n)，哈希表均摊 O(1) |
+| 双向链表 | 按"最近使用"排序，表头最新、表尾最旧 | 单链表删尾节点是 O(n)，双向链表拿尾节点 O(1) |
+
+几个设计细节：
+
+- **两端加虚拟节点**：`self.head` / `self.tail` 不存数据，只当哨兵。这样"插到表头""删表尾"都不需要判断链表是否为空，也不用特判头尾指针；
+- **命中即提到表头**：`get` 和 `put`（更新已有 key）都要移动节点——LRU 里的"最近使用"把**读**也算进去；
+- **淘汰删表尾**：新 key 进来且容量满时，删掉 `self.tail.prev` 那个节点，并同步 `del self.hash_map[tail_node.key]`，链表和哈希表两边必须始终一致；
+- **为什么必须是双向链表**：把节点从链表中间摘出来时，要把它前后两段接起来（`node.prev.next = node.next; node.next.prev = node.prev`），单链表拿不到前驱，接不上。
+
+哈希表里存的必须是**节点对象**（而不是下标），这样才能在 O(1) 里把节点摘下来再挂到表头。
+
+一个可以再打磨的小地方：`_remove_tail` 删掉节点后没有清空它的 `prev` / `next`，残留引用还指向已经不在链表里的节点（不影响正确性，只是多占一点内存），顺手置成 `None` 更干净。
+
 ## 目录结构
 
 ```
@@ -274,6 +295,7 @@ leetcode-/
     ├── 0121-best-time-to-buy-and-sell-stock.py
     ├── 0136-single-number.py
     ├── 0141-linked-list-cycle.py
+    ├── 0146-lru-cache.py
     ├── 0155-min-stack.py
     ├── 0169-majority-element.py
     ├── 0189-rotate-array.py
