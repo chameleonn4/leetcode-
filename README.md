@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：42 题（简单 22、中等 20，持续更新中）
+- **已刷题目**：43 题（简单 22、中等 20、困难 1，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -22,6 +22,7 @@
 | 27 | [移除元素](https://leetcode.cn/problems/remove-element/) | 简单 | Python3 | 快慢指针 | [0027-remove-element.py](solutions/0027-remove-element.py) | 2026-10-08 |
 | 28 | [找出字符串中第一个匹配项的下标](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/) | 简单 | Python3 | 朴素匹配（双指针） | [0028-find-the-index-of-the-first-occurrence-in-a-string.py](solutions/0028-find-the-index-of-the-first-occurrence-in-a-string.py) | 2026-10-10 |
 | 36 | [有效的数独](https://leetcode.cn/problems/valid-sudoku/) | 中等 | Python3 | 一遍遍历 + 行/列/宫三个哈希表 | [0036-valid-sudoku.py](solutions/0036-valid-sudoku.py) | 2026-10-20 |
+| 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 困难 | Python3 | 原地置换（把值 x 放到下标 x-1） | [0041-first-missing-positive.py](solutions/0041-first-missing-positive.py) | 2026-12-01 |
 | 45 | [跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) | 中等 | Python3 | 贪心 + BFS 分层（end / max_pos） | [0045-jump-game-ii.py](solutions/0045-jump-game-ii.py) | 2026-10-28 |
 | 48 | [旋转图像](https://leetcode.cn/problems/rotate-image/) | 中等 | Python3 | 转置 + 翻转每行 | [0048-rotate-image.py](solutions/0048-rotate-image.py) | 2026-10-10 |
 | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 中等 | Python3 | Kadane 动态规划（滚动记录连续和） | [0053-maximum-subarray.py](solutions/0053-maximum-subarray.py) | 2026-10-25 |
@@ -218,6 +219,25 @@ root.left, root.right = right, left
 
 每个格子最多被访问常数次，时间 O(m\*n)。
 
+### 41. 缺失的第一个正数 —— 原地置换：把 x 放回它该在的下标 x-1
+
+三个关键结论：
+
+- **答案一定落在 1 ~ n+1 之间**：n 个位置最多放下 n 个不同的正整数，1..n+1 里必有缺失（鸽巢原理）。所以只需要关心 1~n，比 n 大的数直接忽略；
+- **哈希表法虽然 O(n) 但不满足要求**：题目额外空间必须是 O(1)，不能用 `set` 记录出现过的数；
+- **拿下标当哈希表**：把值 x 放到下标 x-1 上，"x 出现过"就等价于 "nums[x-1] == x"。空间 O(1)（直接改原数组，题目允许修改输入）。
+
+置换过程：遍历数组，当前值 v 若满足 `1 <= v < n` 且 `nums[v-1] != v`，就 `swap(nums[i], nums[v-1])`；换过去之后，原下标 v-1 上的新值可能还需要归位，所以要用 `while` 连续交换下去。
+
+**`nums[i] != nums[nums[i]-1]` 是防死循环的关键**——它表示 "v 已经在它该在的位置上"，此时必须停下来；没有这一句，v 会和自己的位置反复交换，程序永远停不下来。
+
+**为什么总时间是 O(n)**：每次交换都让一个数永久就位（此后不会再被换走），而能被换走的数最多 n 个，所以总交换次数 ≤ n。
+
+一个容易忽略的细节：条件写的是 `1 <= v < n`（**不含 n**），值 n 不会被主动搬到下标 n-1。但这不影响结果：
+
+- 如果 1~n-1 都出现了，它们会分别落到下标 0~n-2，值 n 自然就留在下标 n-1，扫描时全部对得上，答案是 n+1；
+- 如果 n 没出现，扫到最后发现 `nums[n-1] != n`，答案就是 n。
+
 ## 目录结构
 
 ```
@@ -239,6 +259,7 @@ leetcode-/
     ├── 0027-remove-element.py
     ├── 0028-find-the-index-of-the-first-occurrence-in-a-string.py
     ├── 0036-valid-sudoku.py
+    ├── 0041-first-missing-positive.py
     ├── 0045-jump-game-ii.py
     ├── 0048-rotate-image.py
     ├── 0053-maximum-subarray.py
