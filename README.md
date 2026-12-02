@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：47 题（简单 23、中等 23、困难 1，持续更新中）
+- **已刷题目**：50 题（简单 25、中等 24、困难 1，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -22,6 +22,7 @@
 | 26 | [删除有序数组中的重复项](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/) | 简单 | Python3 | 快慢指针 | [0026-remove-duplicates-from-sorted-array.py](solutions/0026-remove-duplicates-from-sorted-array.py) | 2026-10-08 |
 | 27 | [移除元素](https://leetcode.cn/problems/remove-element/) | 简单 | Python3 | 快慢指针 | [0027-remove-element.py](solutions/0027-remove-element.py) | 2026-10-08 |
 | 28 | [找出字符串中第一个匹配项的下标](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/) | 简单 | Python3 | 朴素匹配（双指针） | [0028-find-the-index-of-the-first-occurrence-in-a-string.py](solutions/0028-find-the-index-of-the-first-occurrence-in-a-string.py) | 2026-10-10 |
+| 35 | [搜索插入位置](https://leetcode.cn/problems/search-insert-position/) | 简单 | Python3 | 二分查找（找到返回下标，否则返回插入位置） | [0035-search-insert-position.py](solutions/0035-search-insert-position.py) | 2026-12-02 |
 | 36 | [有效的数独](https://leetcode.cn/problems/valid-sudoku/) | 中等 | Python3 | 一遍遍历 + 行/列/宫三个哈希表 | [0036-valid-sudoku.py](solutions/0036-valid-sudoku.py) | 2026-10-20 |
 | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 困难 | Python3 | 原地置换（把值 x 放到下标 x-1） | [0041-first-missing-positive.py](solutions/0041-first-missing-positive.py) | 2026-12-01 |
 | 45 | [跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) | 中等 | Python3 | 贪心 + BFS 分层（end / max_pos） | [0045-jump-game-ii.py](solutions/0045-jump-game-ii.py) | 2026-10-28 |
@@ -34,6 +35,7 @@
 | 78 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | Python3 | 回溯（DFS 枚举所有子集，path[:] 存快照） | [0078-subsets.py](solutions/0078-subsets.py) | 2026-12-02 |
 | 88 | [合并两个有序数组](https://leetcode.cn/problems/merge-sorted-array/) | 简单 | Python3 | 双指针 + 临时数组 | [0088-merge-sorted-array.py](solutions/0088-merge-sorted-array.py) | 2026-10-12 |
 | 94 | [二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/) | 简单 | Python3 | 递归 DFS（左 → 根 → 右） | [0094-binary-tree-inorder-traversal.py](solutions/0094-binary-tree-inorder-traversal.py) | 2026-10-25 |
+| 102 | [二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/) | 中等 | Python3 | BFS + 队列（每轮固定处理当前层的节点数） | [0102-binary-tree-level-order-traversal.py](solutions/0102-binary-tree-level-order-traversal.py) | 2026-12-02 |
 | 101 | [对称二叉树](https://leetcode.cn/problems/symmetric-tree/) | 简单 | Python3 | 递归比较镜像子树（左右交叉配对） | [0101-symmetric-tree.py](solutions/0101-symmetric-tree.py) | 2026-12-02 |
 | 104 | [二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree/) | 简单 | Python3 | 递归 DFS（左右取较大 +1） | [0104-maximum-depth-of-binary-tree.py](solutions/0104-maximum-depth-of-binary-tree.py) | 2026-10-20 |
 | 118 | [杨辉三角](https://leetcode.cn/problems/pascals-triangle/) | 简单 | Python3 | 二维 DP（首尾置 1，中间是左上+右上） | [0118-pascals-triangle.py](solutions/0118-pascals-triangle.py) | 2026-10-29 |
@@ -53,6 +55,7 @@
 | 394 | [字符串解码](https://leetcode.cn/problems/decode-string/) | 中等 | Python3 | 双栈（外层字符串 + 重复次数） | [0394-decode-string.py](solutions/0394-decode-string.py) | 2026-10-27 |
 | 455 | [分发饼干](https://leetcode.cn/problems/assign-cookies/) | 简单 | Python3 | 贪心 + 双指针（小饼干喂小胃口） | [0455-assign-cookies.py](solutions/0455-assign-cookies.py) | 2026-10-20 |
 | 509 | [斐波那契数](https://leetcode.cn/problems/fibonacci-number/) | 简单 | Python3 | 按定义递归（进阶可改迭代） | [0509-fibonacci-number.py](solutions/0509-fibonacci-number.py) | 2026-10-20 |
+| 543 | [二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree/) | 简单 | Python3 | 后序 DFS 求高度（左右子树高度之和即过该节点的最长路径） | [0543-diameter-of-binary-tree.py](solutions/0543-diameter-of-binary-tree.py) | 2026-12-02 |
 | 622 | [设计循环队列](https://leetcode.cn/problems/design-circular-queue/) | 中等 | Python3 | 多开一格 + 取模区分空/满 | [0622-design-circular-queue.py](solutions/0622-design-circular-queue.py) | 2026-10-12 |
 | 686 | [重复叠加字符串匹配](https://leetcode.cn/problems/repeated-string-match/) | 中等 | Python3 | KMP 跑在 a 的无限重复串上（[图解](notes/0686-KMP回退原理图解.png)） | [0686-repeated-string-match.py](solutions/0686-repeated-string-match.py) | 2026-10-12 |
 | 739 | [每日温度](https://leetcode.cn/problems/daily-temperatures/) | 中等 | Python3 | 单调递减栈（存还没等到更高温度的下标） | [0739-daily-temperatures.py](solutions/0739-daily-temperatures.py) | 2026-10-25 |
@@ -81,6 +84,7 @@ leetcode-/
     ├── 0026-remove-duplicates-from-sorted-array.py
     ├── 0027-remove-element.py
     ├── 0028-find-the-index-of-the-first-occurrence-in-a-string.py
+    ├── 0035-search-insert-position.py
     ├── 0036-valid-sudoku.py
     ├── 0041-first-missing-positive.py
     ├── 0045-jump-game-ii.py
@@ -94,6 +98,7 @@ leetcode-/
     ├── 0088-merge-sorted-array.py
     ├── 0094-binary-tree-inorder-traversal.py
     ├── 0101-symmetric-tree.py
+    ├── 0102-binary-tree-level-order-traversal.py
     ├── 0104-maximum-depth-of-binary-tree.py
     ├── 0118-pascals-triangle.py
     ├── 0121-best-time-to-buy-and-sell-stock.py
@@ -112,6 +117,7 @@ leetcode-/
     ├── 0394-decode-string.py
     ├── 0455-assign-cookies.py
     ├── 0509-fibonacci-number.py
+    ├── 0543-diameter-of-binary-tree.py
     ├── 0622-design-circular-queue.py
     ├── 0686-repeated-string-match.py
     ├── 0739-daily-temperatures.py
