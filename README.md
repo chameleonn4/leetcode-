@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：44 题（简单 22、中等 21、困难 1，持续更新中）
+- **已刷题目**：46 题（简单 22、中等 23、困难 1，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -16,6 +16,7 @@
 | 2 | [两数相加](https://leetcode.cn/problems/add-two-numbers/) | 中等 | Python3 | 哑结点 + 逐位相加 | [0002-add-two-numbers.py](solutions/0002-add-two-numbers.py) | 2026-10-08 |
 | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 中等 | Python3 | 滑动窗口 + 哈希表 | [0003-longest-substring-without-repeating-characters.py](solutions/0003-longest-substring-without-repeating-characters.py) | 2026-10-16 |
 | 16 | [最接近的三数之和](https://leetcode.cn/problems/3sum-closest/) | 中等 | Python3 | 排序 + 双指针 | [0016-3sum-closest.py](solutions/0016-3sum-closest.py) | 2026-10-08 |
+| 17 | [电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/) | 中等 | Python3 | 回溯（按位枚举字母，深度优先展开） | [0017-letter-combinations-of-a-phone-number.py](solutions/0017-letter-combinations-of-a-phone-number.py) | 2026-12-02 |
 | 20 | [有效的括号](https://leetcode.cn/problems/valid-parentheses/) | 简单 | Python3 | 栈 | [0020-valid-parentheses.py](solutions/0020-valid-parentheses.py) | 2026-10-12 |
 | 21 | [合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/) | 简单 | Python3 | 哑结点 + 尾指针逐个比较 | [0021-merge-two-sorted-lists.py](solutions/0021-merge-two-sorted-lists.py) | 2026-10-29 |
 | 26 | [删除有序数组中的重复项](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/) | 简单 | Python3 | 快慢指针 | [0026-remove-duplicates-from-sorted-array.py](solutions/0026-remove-duplicates-from-sorted-array.py) | 2026-10-08 |
@@ -30,6 +31,7 @@
 | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 中等 | Python3 | 按左端点排序 + 一次扫描合并 | [0056-merge-intervals.py](solutions/0056-merge-intervals.py) | 2026-10-25 |
 | 70 | [爬楼梯](https://leetcode.cn/problems/climbing-stairs/) | 简单 | Python3 | 动态规划（dp[i] = dp[i-1] + dp[i-2]） | [0070-climbing-stairs.py](solutions/0070-climbing-stairs.py) | 2026-10-29 |
 | 75 | [颜色分类](https://leetcode.cn/problems/sort-colors/) | 中等 | Python3 | 荷兰国旗三指针（left / right / index） | [0075-sort-colors.py](solutions/0075-sort-colors.py) | 2026-10-28 |
+| 78 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | Python3 | 回溯（DFS 枚举所有子集，path[:] 存快照） | [0078-subsets.py](solutions/0078-subsets.py) | 2026-12-02 |
 | 88 | [合并两个有序数组](https://leetcode.cn/problems/merge-sorted-array/) | 简单 | Python3 | 双指针 + 临时数组 | [0088-merge-sorted-array.py](solutions/0088-merge-sorted-array.py) | 2026-10-12 |
 | 94 | [二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/) | 简单 | Python3 | 递归 DFS（左 → 根 → 右） | [0094-binary-tree-inorder-traversal.py](solutions/0094-binary-tree-inorder-traversal.py) | 2026-10-25 |
 | 104 | [二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree/) | 简单 | Python3 | 递归 DFS（左右取较大 +1） | [0104-maximum-depth-of-binary-tree.py](solutions/0104-maximum-depth-of-binary-tree.py) | 2026-10-20 |
@@ -259,6 +261,32 @@ LRU 要同时满足两件事：**按 key 快速找到数据** 和 **随时知道
 
 一个可以再打磨的小地方：`_remove_tail` 删掉节点后没有清空它的 `prev` / `next`，残留引用还指向已经不在链表里的节点（不影响正确性，只是多占一点内存），顺手置成 `None` 更干净。
 
+### 17. 电话号码的字母组合 —— 回溯：每一位选一个字母
+
+每一位数字对应一组字母，答案就是"每一位各选一个字母"的笛卡尔积，用回溯按位深搜最自然：
+
+| 步骤 | 做法 |
+| --- | --- |
+| 终止条件 | `index == len(digits)`：每一位都选完了，把当前组合收进结果列表 |
+| 展开 | 取当前位数字 `digits[index]`，遍历它对应的每个字母，拼到组合尾部后递归下一位 |
+| 映射表 | `phone_dict` 维护"数字 -> 字母串"，1 没有对应字母，题目也不会给 1 |
+
+几个容易踩的点：
+
+- **空串要特判**：`if not digits: return []`，否则会错误地返回 `[""]`（一个空组合）；
+- **用 `combination + letter` 拼字符串**，而不是 `append` 到一个共享列表——每个分支需要一份独立的字符串；
+- **结果顺序不用刻意排**，题目按集合判分，`"23"` 输出 `["ad","ae","af","bd",...]` 任意顺序都算对。
+
+### 78. 子集 —— 回溯：每多选一个元素，就多出一个子集
+
+- `res` 初始就放一个空集 `[[]]`，空集也是子集；
+- `path` 是"当前已选路径"：`path.append` 选元素 → `res.append(path[:])` 记快照 → 递归 → `path.pop()` 撤销；
+- **必须存快照 `path[:]`**：直接 `res.append(path)` 存进去的是同一个列表对象，之后 `path.pop()` 会把已经记下的子集也一起改掉；
+- **递归传 `i + 1`**，等于规定"下标只能往后选"，这样每个子集对应唯一一条递增的下标序列，不重不漏；
+- **边走边记，而不是只在递归到底时记**：本层每选一个元素就立刻多记一个子集，所以 `res` 的长度是 2^n（而不是只有 n+1 个）；
+- 输出是 DFS 顺序：`nums=[1,2,3]` → `[[], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]]`，题目按集合判分，顺序无所谓；
+- `if nums[i] not in path` 是去重保险：题目保证元素互不相同，这个判断实际永远不命中，留着相当于给"含重复元素"的版本兜底。
+
 ## 目录结构
 
 ```
@@ -274,6 +302,7 @@ leetcode-/
     ├── 0002-add-two-numbers.py
     ├── 0003-longest-substring-without-repeating-characters.py
     ├── 0016-3sum-closest.py
+    ├── 0017-letter-combinations-of-a-phone-number.py
     ├── 0020-valid-parentheses.py
     ├── 0021-merge-two-sorted-lists.py
     ├── 0026-remove-duplicates-from-sorted-array.py
@@ -288,6 +317,7 @@ leetcode-/
     ├── 0056-merge-intervals.py
     ├── 0070-climbing-stairs.py
     ├── 0075-sort-colors.py
+    ├── 0078-subsets.py
     ├── 0088-merge-sorted-array.py
     ├── 0094-binary-tree-inorder-traversal.py
     ├── 0104-maximum-depth-of-binary-tree.py
