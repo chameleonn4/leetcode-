@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：52 题（简单 26、中等 25、困难 1，持续更新中）
+- **已刷题目**：55 题（简单 26、中等 28、困难 1，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -22,6 +22,8 @@
 | 26 | [删除有序数组中的重复项](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/) | 简单 | Python3 | 快慢指针 | [0026-remove-duplicates-from-sorted-array.py](solutions/0026-remove-duplicates-from-sorted-array.py) | 2026-10-08 |
 | 27 | [移除元素](https://leetcode.cn/problems/remove-element/) | 简单 | Python3 | 快慢指针 | [0027-remove-element.py](solutions/0027-remove-element.py) | 2026-10-08 |
 | 28 | [找出字符串中第一个匹配项的下标](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/) | 简单 | Python3 | 朴素匹配（双指针） | [0028-find-the-index-of-the-first-occurrence-in-a-string.py](solutions/0028-find-the-index-of-the-first-occurrence-in-a-string.py) | 2026-10-10 |
+| 33 | [搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array/) | 中等 | Python3 | 三次二分（先找断点，再在选中的有序段里二分） | [0033-search-in-rotated-sorted-array.py](solutions/0033-search-in-rotated-sorted-array.py) | 2026-12-08 |
+| 34 | [在排序数组中查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/) | 中等 | Python3 | 两次二分分别求左右边界（命中后不返回，继续往一侧搜） | [0034-find-first-and-last-position-of-element-in-sorted-array.py](solutions/0034-find-first-and-last-position-of-element-in-sorted-array.py) | 2026-12-08 |
 | 35 | [搜索插入位置](https://leetcode.cn/problems/search-insert-position/) | 简单 | Python3 | 二分查找（找到返回下标，否则返回插入位置） | [0035-search-insert-position.py](solutions/0035-search-insert-position.py) | 2026-12-02 |
 | 36 | [有效的数独](https://leetcode.cn/problems/valid-sudoku/) | 中等 | Python3 | 一遍遍历 + 行/列/宫三个哈希表 | [0036-valid-sudoku.py](solutions/0036-valid-sudoku.py) | 2026-10-20 |
 | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 困难 | Python3 | 原地置换（把值 x 放到下标 x-1） | [0041-first-missing-positive.py](solutions/0041-first-missing-positive.py) | 2026-12-01 |
@@ -31,6 +33,7 @@
 | 55 | [跳跃游戏](https://leetcode.cn/problems/jump-game/) | 中等 | Python3 | 贪心（维护能到达的最远位置 far） | [0055-jump-game.py](solutions/0055-jump-game.py) | 2026-10-28 |
 | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 中等 | Python3 | 按左端点排序 + 一次扫描合并 | [0056-merge-intervals.py](solutions/0056-merge-intervals.py) | 2026-10-25 |
 | 70 | [爬楼梯](https://leetcode.cn/problems/climbing-stairs/) | 简单 | Python3 | 动态规划（dp[i] = dp[i-1] + dp[i-2]） | [0070-climbing-stairs.py](solutions/0070-climbing-stairs.py) | 2026-10-29 |
+| 74 | [搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix/) | 中等 | Python3 | 矩阵摊平成一维后直接二分（row = mid // 列数，col = mid % 列数） | [0074-search-a-2d-matrix.py](solutions/0074-search-a-2d-matrix.py) | 2026-12-08 |
 | 75 | [颜色分类](https://leetcode.cn/problems/sort-colors/) | 中等 | Python3 | 荷兰国旗三指针（left / right / index） | [0075-sort-colors.py](solutions/0075-sort-colors.py) | 2026-10-28 |
 | 78 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | Python3 | 回溯（DFS 枚举所有子集，path[:] 存快照） | [0078-subsets.py](solutions/0078-subsets.py) | 2026-12-02 |
 | 88 | [合并两个有序数组](https://leetcode.cn/problems/merge-sorted-array/) | 简单 | Python3 | 双指针 + 临时数组 | [0088-merge-sorted-array.py](solutions/0088-merge-sorted-array.py) | 2026-10-12 |
@@ -86,6 +89,8 @@ leetcode-/
     ├── 0026-remove-duplicates-from-sorted-array.py
     ├── 0027-remove-element.py
     ├── 0028-find-the-index-of-the-first-occurrence-in-a-string.py
+    ├── 0033-search-in-rotated-sorted-array.py
+    ├── 0034-find-first-and-last-position-of-element-in-sorted-array.py
     ├── 0035-search-insert-position.py
     ├── 0036-valid-sudoku.py
     ├── 0041-first-missing-positive.py
@@ -95,6 +100,7 @@ leetcode-/
     ├── 0055-jump-game.py
     ├── 0056-merge-intervals.py
     ├── 0070-climbing-stairs.py
+    ├── 0074-search-a-2d-matrix.py
     ├── 0075-sort-colors.py
     ├── 0078-subsets.py
     ├── 0088-merge-sorted-array.py
