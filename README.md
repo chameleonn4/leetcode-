@@ -5,7 +5,7 @@
 记录我的 LeetCode 刷题过程。每道题的代码放在 `solutions/` 目录下，题号与文件一一对应，并按题目记录在下面的索引表里。
 
 - **仓库地址**：<https://github.com/chameleonn4/leetcode->
-- **已刷题目**：65 题（简单 26、中等 36、困难 3，持续更新中）
+- **已刷题目**：70 题（简单 26、中等 41、困难 3，持续更新中）
 - **使用语言**：Python3
 
 ## 题目索引
@@ -50,9 +50,11 @@
 | 118 | [杨辉三角](https://leetcode.cn/problems/pascals-triangle/) | 简单 | Python3 | 二维 DP（首尾置 1，中间是左上+右上） | [0118-pascals-triangle.py](solutions/0118-pascals-triangle.py) | 2026-10-29 |
 | 121 | [买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/) | 简单 | Python3 | 一次遍历维护历史最低价 | [0121-best-time-to-buy-and-sell-stock.py](solutions/0121-best-time-to-buy-and-sell-stock.py) | 2026-10-27 |
 | 136 | [只出现一次的数字](https://leetcode.cn/problems/single-number/) | 简单 | Python3 | 异或（成对的数互相抵消） | [0136-single-number.py](solutions/0136-single-number.py) | 2026-10-28 |
+| 139 | [单词拆分](https://leetcode.cn/problems/word-break/) | 中等 | Python3 | 动态规划（dp[i] 表示前 i 个字符能否拼出，枚举切分点 j） | [0139-word-break.py](solutions/0139-word-break.py) | 2026-12-09 |
 | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 简单 | Python3 | 哈希表记录访问过的结点 | [0141-linked-list-cycle.py](solutions/0141-linked-list-cycle.py) | 2026-10-29 |
 | 142 | [环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/) | 中等 | Python3 | 快慢指针判圈 + 从头与相遇点同速前进找入环点 | [0142-linked-list-cycle-ii.py](solutions/0142-linked-list-cycle-ii.py) | 2026-12-09 |
 | 146 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 中等 | Python3 | 哈希表 + 双向链表（命中移到表头，满则淘汰表尾） | [0146-lru-cache.py](solutions/0146-lru-cache.py) | 2026-12-02 |
+| 152 | [乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/) | 中等 | Python3 | 双状态 DP（同时维护以 i 结尾的最大/最小乘积，负数翻盘） | [0152-maximum-product-subarray.py](solutions/0152-maximum-product-subarray.py) | 2026-12-09 |
 | 153 | [寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/) | 中等 | Python3 | 二分找第一个小于 nums[0] 的位置（先判掉未旋转的情况） | [0153-find-minimum-in-rotated-sorted-array.py](solutions/0153-find-minimum-in-rotated-sorted-array.py) | 2026-12-09 |
 | 155 | [最小栈](https://leetcode.cn/problems/min-stack/) | 中等 | Python3 | 辅助栈（同步记录当前最小值） | [0155-min-stack.py](solutions/0155-min-stack.py) | 2026-10-25 |
 | 169 | [多数元素](https://leetcode.cn/problems/majority-element/) | 简单 | Python3 | 哈希表计数（过半立即返回） | [0169-majority-element.py](solutions/0169-majority-element.py) | 2026-10-28 |
@@ -65,8 +67,11 @@
 | 238 | [除了自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 中等 | Python3 | 前缀积 × 后缀积（禁用除法） | [0238-product-of-array-except-self.py](solutions/0238-product-of-array-except-self.py) | 2026-10-29 |
 | 279 | [完全平方数](https://leetcode.cn/problems/perfect-squares/) | 中等 | Python3 | 完全背包（平方数当物品，容量从小到大遍历） | [0279-perfect-squares.py](solutions/0279-perfect-squares.py) | 2026-12-09 |
 | 287 | [寻找重复数](https://leetcode.cn/problems/find-the-duplicate-number/) | 中等 | Python3 | 二分答案（统计 <= mid 的个数，判断重复数落在哪半边） | [0287-find-the-duplicate-number.py](solutions/0287-find-the-duplicate-number.py) | 2026-12-09 |
+| 300 | [最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) | 中等 | Python3 | 动态规划 O(n²)（dp[i] 表示以 nums[i] 结尾的 LIS 长度） | [0300-longest-increasing-subsequence.py](solutions/0300-longest-increasing-subsequence.py) | 2026-12-09 |
+| 322 | [零钱兑换](https://leetcode.cn/problems/coin-change/) | 中等 | Python3 | 完全背包（外层硬币、内层金额正序，取 min 凑出 amount） | [0322-coin-change.py](solutions/0322-coin-change.py) | 2026-12-09 |
 | 349 | [两个数组的交集](https://leetcode.cn/problems/intersection-of-two-arrays/) | 简单 | Python3 | 排序 + 双指针（利用有序天然去重） | [0349-intersection-of-two-arrays.py](solutions/0349-intersection-of-two-arrays.py) | 2026-10-16 |
 | 394 | [字符串解码](https://leetcode.cn/problems/decode-string/) | 中等 | Python3 | 双栈（外层字符串 + 重复次数） | [0394-decode-string.py](solutions/0394-decode-string.py) | 2026-10-27 |
+| 416 | [分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/) | 中等 | Python3 | 0/1 背包（和为奇数直接否，内层金额倒序凑 total/2） | [0416-partition-equal-subset-sum.py](solutions/0416-partition-equal-subset-sum.py) | 2026-12-09 |
 | 455 | [分发饼干](https://leetcode.cn/problems/assign-cookies/) | 简单 | Python3 | 贪心 + 双指针（小饼干喂小胃口） | [0455-assign-cookies.py](solutions/0455-assign-cookies.py) | 2026-10-20 |
 | 509 | [斐波那契数](https://leetcode.cn/problems/fibonacci-number/) | 简单 | Python3 | 按定义递归（进阶可改迭代） | [0509-fibonacci-number.py](solutions/0509-fibonacci-number.py) | 2026-10-20 |
 | 543 | [二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree/) | 简单 | Python3 | 后序 DFS 求高度（左右子树高度之和即过该节点的最长路径） | [0543-diameter-of-binary-tree.py](solutions/0543-diameter-of-binary-tree.py) | 2026-12-02 |
@@ -127,9 +132,11 @@ leetcode-/
     ├── 0118-pascals-triangle.py
     ├── 0121-best-time-to-buy-and-sell-stock.py
     ├── 0136-single-number.py
+    ├── 0139-word-break.py
     ├── 0141-linked-list-cycle.py
     ├── 0142-linked-list-cycle-ii.py
     ├── 0146-lru-cache.py
+    ├── 0152-maximum-product-subarray.py
     ├── 0153-find-minimum-in-rotated-sorted-array.py
     ├── 0155-min-stack.py
     ├── 0169-majority-element.py
@@ -142,8 +149,11 @@ leetcode-/
     ├── 0238-product-of-array-except-self.py
     ├── 0279-perfect-squares.py
     ├── 0287-find-the-duplicate-number.py
+    ├── 0300-longest-increasing-subsequence.py
+    ├── 0322-coin-change.py
     ├── 0349-intersection-of-two-arrays.py
     ├── 0394-decode-string.py
+    ├── 0416-partition-equal-subset-sum.py
     ├── 0455-assign-cookies.py
     ├── 0509-fibonacci-number.py
     ├── 0543-diameter-of-binary-tree.py
